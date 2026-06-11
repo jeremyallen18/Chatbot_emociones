@@ -25,6 +25,9 @@ class ApiService {
         opciones.headers[Constantes.cabeceraApiKey] = apiKey;
       }
 
+      // Evita la página de advertencia del túnel ngrok en cuentas gratuitas.
+      opciones.headers['ngrok-skip-browser-warning'] = 'true';
+
       manejar.next(opciones);
     }));
   }

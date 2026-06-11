@@ -1,20 +1,20 @@
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+import bcrypt
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 
 from app.core.config import configuracion
 
-contexto_pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
 
 def hashear_contrasena(contrasena: str) -> str:
-    return contexto_pwd.hash(contrasena)
+    secret = contrasena.encode("utf-8")[:72]
+    return bcrypt.hashpw(secret, bcrypt.gensalt()).decode("utf-8")
 
 
 def verificar_contrasena(plana: str, hasheada: str) -> bool:
-    return contexto_pwd.verify(plana, hasheada)
+    secret = plana.encode("utf-8")[:72]
+    return bcrypt.checkpw(secret, hasheada.encode("utf-8"))
 
 
 def crear_token_acceso(datos: dict, expira_en: Optional[timedelta] = None) -> str:

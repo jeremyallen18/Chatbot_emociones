@@ -89,8 +89,10 @@ class _PantallaConfiguracionState extends ConsumerState<PantallaConfiguracion> {
             const _Seccion(
               titulo: 'Servidor (Backend)',
               descripcion:
-                  'Indica la dirección IP o dominio donde se ejecuta el backend '
-                  'de SafeMind y el puerto. Ejemplo: 192.168.1.50 con puerto 8000.',
+                  'Indica la dirección IP o dominio donde corre el backend. '
+                  'Red local: 192.168.1.50, puerto 8000. '
+                  'ngrok: pega el subdominio (ej. abc123.ngrok-free.app), '
+                  'deja el puerto vacío y activa HTTPS.',
             ),
             TextFormField(
               controller: _host,
@@ -98,7 +100,7 @@ class _PantallaConfiguracionState extends ConsumerState<PantallaConfiguracion> {
                 labelText: 'Host / Dirección IP',
                 prefixIcon: Icon(Icons.dns),
                 border: OutlineInputBorder(),
-                hintText: '192.168.1.50',
+                hintText: '192.168.1.50  ó  abc123.ngrok-free.app',
               ),
               validator: (v) =>
                   (v == null || v.trim().isEmpty) ? 'Ingresa el host o IP' : null,
